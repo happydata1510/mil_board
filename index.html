@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>군수사령부 공지게시판</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>군수사령부 공지게시판</h1>
+    </header>
+
+    <main>
+        <div id="dashboard-info">
+            <span id="total-announcements-count">총 공지 수: 0건</span>
+        </div>
+
+        <section id="search-section">
+            <h2>공지 검색</h2>
+            <div class="search-input-group">
+                <input type="text" id="search-term" placeholder="제목으로 검색...">
+                <button id="search-button">검색</button>
+                <button id="reset-search-button" style="display: none;">검색 초기화</button>
+            </div>
+        </section>
+
+        <section id="new-announcement">
+            <h2>새 공지 작성</h2>
+            <form>
+                <div>
+                    <label for="announcement-title">공지 제목:</label>
+                    <input type="text" id="announcement-title" name="title" required>
+                </div>
+                <div>
+                    <label for="announcement-content">공지 내용:</label>
+                    <textarea id="announcement-content" name="content" rows="5" required></textarea>
+                </div>
+                <div>
+                    <label for="announcement-author">작성자:</label>
+                    <input type="text" id="announcement-author" name="author" required>
+                </div>
+                <button type="submit">등록</button>
+            </form>
+        </section>
+
+        <section id="announcements-list">
+            <h2>공지 목록</h2>
+            <div id="announcements-container">
+                <!-- 공지들이 여기에 표시됩니다 -->
+                <p>등록된 공지가 없습니다.</p>
+            </div>
+        </section>
+
+        <section id="announcement-detail-view" style="display: none;">
+            <h2>공지 내용 상세</h2>
+            <div id="detail-content">
+                <h3 id="detail-title"></h3>
+                <p id="detail-meta"></p>
+                <p id="detail-body"></p>
+            </div>
+            <button id="close-detail-view" class="delete-button">닫기</button>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
